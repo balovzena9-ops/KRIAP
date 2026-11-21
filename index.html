@@ -5,45 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>КРИА! - Виртуальная компания</title>
     <style>
-        /* Полный сброс */
+        /* Полный сброс и базовые настройки */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Google Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #000000;
+            background-color: #0a0a0a;
             color: #ffffff;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
+            overflow-x: hidden;
         }
 
-        .app-container {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            background-color: #000;
-        }
-
-        /* Шапка */
+        /* =========================================
+           ШАПКА (Жесткая фиксация, никаких наездов)
+           ========================================= */
         header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
             display: flex;
             align-items: center;
-            padding: 20px 40px;
-            background-color: #000;
-            gap: 20px;
-            border-bottom: 1px solid #111;
-            z-index: 10;
+            padding: 15px 40px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0) 100%);
+            z-index: 100;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        header.scrolled {
+            background: #0a0a0a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
 
         .logo-circle {
-            width: 50px;
+            width: 50px; 
             height: 50px;
             border-radius: 50%;
             background-color: #ffffff;
@@ -51,8 +50,10 @@
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            flex-shrink: 0;
+            flex-shrink: 0; /* Жестко фиксируем, чтобы не сжимался */
             padding: 6px;
+            cursor: pointer;
+            margin-right: 35px; /* Жесткий отступ вправо от логотипа */
         }
 
         .company-logo {
@@ -61,144 +62,289 @@
             object-fit: contain;
         }
 
-        .search-container {
-            flex-grow: 1;
+        .nav-links {
             display: flex;
             align-items: center;
-            border-bottom: 2px solid #ffffff;
-            padding-bottom: 8px;
-            max-width: 800px;
+            gap: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            flex-shrink: 0; /* Меню не сжимается */
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a.active {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        .search-container {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 15px;
+            width: 300px;
+            transition: background 0.2s;
+        }
+
+        .search-container:focus-within {
+            background-color: rgba(255, 255, 255, 0.2);
         }
 
         .search-icon {
-            color: white;
-            font-size: 22px;
-            margin-right: 15px;
+            color: #888;
+            font-size: 16px;
+            margin-right: 10px;
         }
 
         .search-input {
             background: transparent;
             border: none;
             color: white;
-            font-size: 18px;
+            font-size: 14px;
             width: 100%;
             outline: none;
-            font-weight: 500;
         }
-        
+
         .search-input::placeholder {
             color: #888;
         }
 
-        /* Основной контент (Огромные карточки) */
+        /* --- HERO SECTION --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 40px 80px 40px;
+            background-color: #000;
+            transition: opacity 0.3s;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://github.com/balovzena9-ops/mozno-da/blob/main/%D0%91%D0%B5%D0%B7%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8.png?raw=true');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.7) 40%, rgba(10,10,10,0) 100%),
+                        linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0) 50%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            letter-spacing: -1px;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: #ddd;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.5;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background: #e0e0e0;
+        }
+
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
         main {
-            padding: 30px 40px;
+            padding: 40px;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
-            overflow-y: auto;
-            gap: 40px;
-            align-items: center;
+            gap: 50px;
+            position: relative;
+            z-index: 4;
+            background: #0a0a0a;
+            min-height: 100vh;
         }
 
-        /* --- КРАСИВЫЙ СКРОЛЛБАР ДЛЯ ГЛАВНОГО ЭКРАНА --- */
-        main::-webkit-scrollbar {
-            width: 8px;
+        .page-section {
+            display: none;
+            flex-direction: column;
+            gap: 50px;
+            animation: fadeIn 0.3s ease;
         }
-        main::-webkit-scrollbar-track {
-            background: #000;
-        }
-        main::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 4px;
-        }
-        main::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-        /* Для Firefox */
-        main {
-            scrollbar-width: thin;
-            scrollbar-color: #333 #000;
-        }
-        /* ----------------------------------------------- */
 
+        .page-section.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* =========================================
+           ОФИЦИАЛЬНЫЙ, ТЕМНЫЙ СКРОЛЛБАР (Листалка)
+           ========================================= */
+        .scroll-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scroll-snap-type: x mandatory;
+            /* Жестко навязываем цвета для Firefox */
+            scrollbar-width: thin !important;
+            scrollbar-color: #444 #111 !important;
+        }
+
+        /* Жестко навязываем цвета для Chrome/Safari/Edge */
+        .scroll-container::-webkit-scrollbar {
+            height: 6px !important;
+        }
+        .scroll-container::-webkit-scrollbar-track {
+            background: #111 !important; /* Темный фон дорожки */
+            border-radius: 4px !important;
+        }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #444 !important; /* Темно-серый ползунок */
+            border-radius: 4px !important;
+            transition: background 0.2s;
+        }
+        .scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #666 !important; /* Светлеет при наведении */
+        }
+
+        /* --- КАРТОЧКИ ФИЛЬМОВ --- */
         .movie-card {
+            flex: 0 0 450px;
             border-radius: 16px;
             position: relative;
             display: flex;
             flex-direction: column;
-            width: 100%;
-            max-width: 1400px; /* Широкие карточки */
-            transition: transform 0.2s;
+            scroll-snap-align: start;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
         }
 
-        .glow-blue {
-            box-shadow: 0 0 40px rgba(0, 102, 255, 0.6), 0 0 20px rgba(0, 102, 255, 0.4);
-            border: 1px solid rgba(0, 102, 255, 0.3);
-        }
-
-        .glow-red {
-            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.4);
-            border: 1px solid rgba(255, 0, 0, 0.3);
+        .movie-card:hover {
+            transform: translateY(-5px);
         }
 
         .movie-bg-blue {
-            background: linear-gradient(90deg, #000a1a 0%, #0033aa 100%);
-            padding: 40px;
+            background: linear-gradient(135deg, #000a1a 0%, #0033aa 100%);
+            padding: 30px;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 20px;
             position: relative;
             border-radius: 16px;
-            min-height: 300px;
+            min-height: 320px;
+            border: 1px solid rgba(0, 102, 255, 0.3);
         }
 
         .movie-bg-red {
-            background: linear-gradient(90deg, #1a0000 0%, #8b0000 100%);
-            padding: 40px;
+            background: linear-gradient(135deg, #1a0000 0%, #8b0000 100%);
+            padding: 30px;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 20px;
             position: relative;
             border-radius: 16px;
-            min-height: 300px;
+            min-height: 320px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
         }
 
         .movie-info-row {
             display: flex;
             align-items: flex-start;
-            gap: 30px;
+            gap: 20px;
             position: relative;
         }
 
         .movie-logo {
-            width: 160px; /* Увеличенный логотип */
-            height: 160px;
+            width: 90px; 
+            height: 90px;
             object-fit: contain;
-            border-radius: 12px;
+            border-radius: 10px;
             margin-top: 10px;
+            flex-shrink: 0;
         }
 
         .movie-details {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             flex-grow: 1;
-            padding-right: 220px;
+            padding-right: 80px;
             padding-top: 15px;
         }
 
         .movie-title {
             color: white;
-            font-size: 38px; /* Крупный шрифт */
+            font-size: 24px; 
             font-weight: 700;
             line-height: 1.1;
-            letter-spacing: -0.5px;
         }
 
         .movie-time {
-            color: #e0e0e0;
-            font-size: 20px;
+            color: #ccc;
+            font-size: 14px;
             font-weight: 500;
         }
 
@@ -213,29 +359,31 @@
         }
 
         .tag-img {
-            width: 240px; /* Огромная картинка */
-            height: 240px;
+            width: 140px; 
+            height: 140px;
             object-fit: contain;
             pointer-events: none; 
+            margin-top: -10px;
+            margin-right: -10px;
         }
 
         .info-btn {
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.6);
             border: 2px solid white;
             color: white;
-            width: 36px;
-            height: 36px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 20px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             transition: 0.2s;
             position: absolute;
-            top: 15px;
-            right: 15px;
+            top: 10px;
+            right: 10px;
             z-index: 10;
         }
 
@@ -245,20 +393,20 @@
         }
 
         .info-popup {
-            background: rgba(0, 0, 0, 0.95);
+            background: #1f1f1f;
             color: white;
-            padding: 20px;
-            border-radius: 12px;
-            font-size: 16px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
             position: absolute;
-            top: 60px;
-            right: 15px;
-            width: 300px;
+            top: 50px;
+            right: 10px;
+            width: 220px;
             z-index: 100;
             display: none;
-            border: 1px solid #444;
+            border: 1px solid #333;
             box-shadow: 0 10px 30px rgba(0,0,0,0.9);
-            line-height: 1.5;
+            line-height: 1.4;
         }
 
         .info-popup.active {
@@ -266,28 +414,22 @@
             animation: fadeIn 0.2s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .watch-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 30px;
-            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
             color: white;
-            font-size: 20px;
-            font-weight: 700;
-            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
             width: fit-content;
             transition: 0.2s;
-            letter-spacing: 1px;
             margin-top: auto;
+            backdrop-filter: blur(5px);
         }
 
         .watch-btn:hover {
@@ -295,24 +437,52 @@
             color: #000;
         }
 
-        .company-info {
-            margin-top: auto;
-            padding: 40px 20px;
-            text-align: center;
-            color: #888;
-            font-size: 16px;
-            background: #000;
+        /* --- РАЗДЕЛ МУЗЫКИ --- */
+        .music-embed-container {
             width: 100%;
-            border-top: 1px solid #1a1a1a;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #111;
+            border: 1px solid #222;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            min-height: 600px;
         }
 
-        .company-info span {
-            color: #0066ff;
-            font-weight: bold;
+        .music-embed-container iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            display: block;
+            background: #0a0a0a;
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            background: #0a0a0a;
+            border-top: 1px solid #1f1f1f;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer span.brand {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #444;
         }
 
         /* =========================================
-           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР (Pixel Style)
+           ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР
            ========================================= */
         .video-overlay {
             position: fixed;
@@ -322,7 +492,7 @@
             height: 100vh;
             background: #000;
             z-index: 9999;
-            display: none; /* Скрыто по умолчанию */
+            display: none;
             justify-content: center;
             align-items: center;
             overflow: hidden;
@@ -335,11 +505,10 @@
         video {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Сохраняет пропорции видео */
+            object-fit: contain;
             outline: none;
         }
 
-        /* Кастомные контролы */
         .custom-controls {
             position: absolute;
             bottom: 0;
@@ -359,7 +528,6 @@
             pointer-events: none;
         }
 
-        /* Инфо в верхнем левом углу */
         .video-top-info {
             position: absolute;
             top: 30px;
@@ -391,7 +559,6 @@
             text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
 
-        /* Кнопка закрытия (Крестик) */
         .close-btn {
             position: absolute;
             top: 30px;
@@ -422,7 +589,6 @@
             transform: scale(1.1);
         }
 
-        /* Нижняя панель управления */
         .controls-row {
             display: flex;
             align-items: center;
@@ -449,74 +615,97 @@
             min-width: 110px;
         }
 
-        /* Стильная полоса перемотки (Google Pixel Style) */
+        /* =========================================
+           ЖЕСТКАЯ ПОЛОСА ПЕРЕМОТКИ (Убираем дефолт)
+           ========================================= */
         .seek-container {
             flex-grow: 1;
             display: flex;
             align-items: center;
-            height: 20px; /* Зона захвата */
+            height: 24px;
             cursor: pointer;
         }
 
-        input[type="range"] {
-            -webkit-appearance: none;
+        /* Сбрасываем нативные стили */
+        input[type=range] {
+            -webkit-appearance: none !important;
             width: 100%;
-            background: transparent;
+            background: transparent !important; 
             outline: none;
-            height: 4px;
-            border-radius: 2px;
-            background: rgba(255, 255, 255, 0.2); /* Задний фон полосы */
-            transition: height 0.1s;
-        }
-
-        input[type="range"]:hover {
             height: 6px;
         }
 
-        /* Ползунок (Кружок) */
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 16px;
-            width: 16px;
+        /* Сама дорожка */
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 6px;
+            background: rgba(255,255,255,0.1) !important;
+            border-radius: 3px;
+        }
+
+        /* Кружок */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none !important;
+            height: 14px;
+            width: 14px;
+            background: #fff !important;
             border-radius: 50%;
-            background: #ffffff;
+            margin-top: -4px; /* Центрируем */
             cursor: pointer;
-            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.9) !important;
             transform: scale(0);
             transition: transform 0.2s;
         }
 
-        input[type="range"]:hover::-webkit-slider-thumb {
+        input[type=range]:hover::-webkit-slider-thumb {
             transform: scale(1);
         }
 
-        input[type="range"]::-moz-range-thumb {
-            height: 16px;
-            width: 16px;
+        /* Для Firefox */
+        input[type=range]::-moz-range-track {
+            height: 6px;
+            background: rgba(255,255,255,0.1) !important;
+            border-radius: 3px;
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 14px;
+            width: 14px;
             border: none;
+            background: #fff !important;
             border-radius: 50%;
-            background: #ffffff;
             cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.9) !important;
             transform: scale(0);
             transition: transform 0.2s;
         }
-
-        input[type="range"]:hover::-moz-range-thumb {
+        input[type=range]:hover::-moz-range-thumb {
             transform: scale(1);
         }
 
         /* Адаптив */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             header { padding: 15px 20px; }
-            main { padding: 20px; gap: 20px; }
-            .movie-bg-blue, .movie-bg-red { padding: 25px; min-height: 250px; }
-            .movie-logo { width: 100px; height: 100px; }
-            .movie-title { font-size: 24px; }
-            .movie-details { padding-right: 100px; }
-            .tag-img { width: 140px; height: 140px; }
-            .info-btn { width: 28px; height: 28px; font-size: 16px; top: 10px; right: 10px; }
-            .info-popup { width: 220px; font-size: 14px; top: 45px; right: 10px; }
-            .watch-btn { font-size: 16px; padding: 12px 24px; }
+            .logo-circle { margin-right: 20px; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .search-container { width: 200px; }
+            .hero-section { height: 70vh; padding: 0 20px 40px 20px; min-height: 400px; }
+            .hero-title { font-size: 40px; }
+            .hero-desc { font-size: 16px; margin-bottom: 20px; }
+            main { padding: 20px; gap: 30px; }
+            .movie-card { flex: 0 0 320px; }
+            .movie-bg-blue, .movie-bg-red { padding: 20px; min-height: 280px; }
+            .movie-logo { width: 70px; height: 70px; }
+            .movie-title { font-size: 18px; }
+            .movie-details { padding-right: 60px; padding-top: 10px; }
+            .tag-img { width: 100px; height: 100px; }
+            .info-btn { width: 24px; height: 24px; font-size: 14px; top: 5px; right: 5px; }
+            .info-popup { width: 180px; font-size: 12px; top: 35px; right: 5px; }
+            .watch-btn { font-size: 14px; padding: 10px 20px; }
+            
+            .music-embed-container { min-height: 500px; }
+            .music-embed-container iframe { height: 500px; }
             
             .custom-controls { padding: 20px; gap: 10px; }
             .video-top-info { top: 20px; left: 20px; }
@@ -529,83 +718,177 @@
 </head>
 <body>
 
-    <div class="app-container">
-        <!-- Шапка -->
-        <header>
-            <div class="logo-circle">
-                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F157_20261106153753.png?raw=true" alt="КРИА" class="company-logo">
-            </div>
-            
-            <div class="search-container">
-                <span class="search-icon">🔍</span>
-                <input type="text" class="search-input" id="searchInput" placeholder="Поиск...">
-            </div>
-        </header>
+    <!-- Шапка -->
+    <header id="header">
+        <div class="logo-circle" onclick="switchPage('home')">
+            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F157_20261106153753.png?raw=true" alt="КРИА" class="company-logo">
+        </div>
+        
+        <div class="nav-links">
+            <a class="active" id="nav-home" onclick="switchPage('home')">Главное</a>
+            <a id="nav-movies" onclick="switchPage('movies')">Фильмы</a>
+            <a id="nav-series" onclick="switchPage('series')">Сериалы</a>
+            <a id="nav-music" onclick="switchPage('music')">Музыка</a>
+        </div>
 
-        <!-- Основной контент -->
-        <main>
-            <!-- ПЕРВАЯ КАРТОЧКА -->
-            <div class="movie-card glow-blue movie-item">
-                <div class="movie-bg-blue">
-                    <div class="movie-info-row">
-                        <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true" alt="Баловск 91" class="movie-logo">
-                        
-                        <div class="movie-details">
-                            <div class="movie-title">"БАЛОВСК 91"</div>
-                            <div class="movie-time">время: 2:31</div>
-                        </div>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск...">
+        </div>
+    </header>
 
-                        <div class="movie-controls">
-                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106161115.png?raw=true" alt="Тег" class="tag-img">
-                            <button class="info-btn" onclick="toggleInfo(event, 'infoPopup1')">i</button>
-                            <div class="info-popup" id="infoPopup1">
-                                Фильм про Баловск, про провальный самолет, происхождения 1991 года
+    <!-- Hero Баннер -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">MayUmshka</h1>
+            <p class="hero-desc">Коллаб с MYRUNPLAY>_ Хоррор сериал, на 4 серии (4 главы игры). Ожидается в 2027 году.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
+                    Смотреть тизер <span style="font-size: 14px;">▶</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main>
+        
+        <!-- СТРАНИЦА 1: ГЛАВНАЯ -->
+        <div id="page-home" class="page-section active">
+            <div class="content-row">
+                <div class="scroll-container">
+                    
+                    <!-- Карточка Баловск 91 -->
+                    <div class="movie-card movie-item">
+                        <div class="movie-bg-blue">
+                            <div class="movie-info-row">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true" alt="Баловск 91" class="movie-logo">
+                                <div class="movie-details">
+                                    <div class="movie-title">"БАЛОВСК 91"</div>
+                                    <div class="movie-time">время: 2:31</div>
+                                </div>
+                                <div class="movie-controls">
+                                    <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106161115.png?raw=true" alt="Тег" class="tag-img">
+                                    <button class="info-btn" onclick="toggleInfo(event, 'infoPopup1')">i</button>
+                                    <div class="info-popup" id="infoPopup1">
+                                        Фильм про Баловск, про провальный самолет, происхождения 1991 года
+                                    </div>
+                                </div>
                             </div>
+                            <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/VID_20261106_153509.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true', 'БАЛОВСК 91')">
+                                СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                            </button>
                         </div>
                     </div>
 
-                    <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/VID_20261106_153509.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true', 'БАЛОВСК 91')">
-                        СМОТРЕТЬ <span style="font-size: 16px; margin-top: 2px;">▶</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ВТОРАЯ КАРТОЧКА -->
-            <div class="movie-card glow-red movie-item">
-                <div class="movie-bg-red">
-                    <div class="movie-info-row">
-                        <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true" alt="MayUmshka" class="movie-logo">
-                        
-                        <div class="movie-details">
-                            <div class="movie-title">MayUmshka</div>
-                            <div class="movie-time" style="color: #ff9999;">Ожидается в 2027 году</div>
-                        </div>
-
-                        <div class="movie-controls">
-                            <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106163828.png?raw=true" alt="Тег" class="tag-img">
-                            <button class="info-btn" onclick="toggleInfo(event, 'infoPopup2')">i</button>
-                            <div class="info-popup" id="infoPopup2">
-                                MayUmshka-сериал колаб с MYRUNPLAY>_ хоррор сериал, на 4 серии (4 главы игры)
+                    <!-- Карточка MayUmshka -->
+                    <div class="movie-card movie-item">
+                        <div class="movie-bg-red">
+                            <div class="movie-info-row">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true" alt="MayUmshka" class="movie-logo">
+                                <div class="movie-details">
+                                    <div class="movie-title">MayUmshka</div>
+                                    <div class="movie-time" style="color: #ffb3b3;">Ожидается в 2027</div>
+                                </div>
+                                <div class="movie-controls">
+                                    <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106163828.png?raw=true" alt="Тег" class="tag-img">
+                                    <button class="info-btn" onclick="toggleInfo(event, 'infoPopup2')">i</button>
+                                    <div class="info-popup" id="infoPopup2">
+                                        MayUmshka-сериал колаб с MYRUNPLAY>_ хоррор сериал, на 4 серии (4 главы игры)
+                                    </div>
+                                </div>
                             </div>
+                            <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
+                                СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                            </button>
                         </div>
                     </div>
 
-                    <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
-                        СМОТРЕТЬ ТИЗЕР <span style="font-size: 16px; margin-top: 2px;">▶</span>
-                    </button>
                 </div>
             </div>
+        </div>
 
-            <!-- Информация о компании -->
-            <div class="company-info">
-                <span>Криап-майская компания</span>, по созданию сериалов и фильмов! Хороших и интересных!
+        <!-- СТРАНИЦА 2: ФИЛЬМЫ (Без дубля названия) -->
+        <div id="page-movies" class="page-section">
+            <div class="content-row">
+                <div class="scroll-container">
+                    <!-- Карточка Баловск -->
+                    <div class="movie-card movie-item">
+                        <div class="movie-bg-blue">
+                            <div class="movie-info-row">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true" alt="Баловск 91" class="movie-logo">
+                                <div class="movie-details">
+                                    <div class="movie-title">"БАЛОВСК 91"</div>
+                                    <div class="movie-time">время: 2:31</div>
+                                </div>
+                                <div class="movie-controls">
+                                    <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106161115.png?raw=true" alt="Тег" class="tag-img">
+                                    <button class="info-btn" onclick="toggleInfo(event, 'infoPopup1-movies')">i</button>
+                                    <div class="info-popup" id="infoPopup1-movies">
+                                        Фильм про Баловск, про провальный самолет, происхождения 1991 года
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/VID_20261106_153509.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/IMG_20261106_155146.jpg?raw=true', 'БАЛОВСК 91')">
+                                СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </main>
-    </div>
+        </div>
 
-    <!-- ПОЛНОЭКРАННЫЙ ПЛЕЕР -->
+        <!-- СТРАНИЦА 3: СЕРИАЛЫ (Без дубля названия) -->
+        <div id="page-series" class="page-section">
+            <div class="content-row">
+                <div class="scroll-container">
+                    <!-- Карточка MayUmshka -->
+                    <div class="movie-card movie-item">
+                        <div class="movie-bg-red">
+                            <div class="movie-info-row">
+                                <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true" alt="MayUmshka" class="movie-logo">
+                                <div class="movie-details">
+                                    <div class="movie-title">MayUmshka</div>
+                                    <div class="movie-time" style="color: #ffb3b3;">Ожидается в 2027</div>
+                                </div>
+                                <div class="movie-controls">
+                                    <img src="https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F159_20261106163828.png?raw=true" alt="Тег" class="tag-img">
+                                    <button class="info-btn" onclick="toggleInfo(event, 'infoPopup2-series')">i</button>
+                                    <div class="info-popup" id="infoPopup2-series">
+                                        MayUmshka-сериал колаб с MYRUNPLAY>_ хоррор сериал, на 4 серии (4 главы игры)
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="watch-btn" onclick="openVideo('https://github.com/balovzena9-ops/KRIAP/releases/download/KRIAP/MayUmshka.mp4', 'https://github.com/balovzena9-ops/KRIAP/blob/main/%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F128_20261106164158.png?raw=true', 'MayUmshka')">
+                                СМОТРЕТЬ <span style="font-size: 12px;">▶</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 4: МУЗЫКА (Без дубля названия) -->
+        <div id="page-music" class="page-section">
+            <div class="content-row">
+                <div class="music-embed-container">
+                    <iframe src="https://balovzena9-ops.github.io/mozno-da/" allow="autoplay"></iframe>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div><span class="brand">Криап-майская компания</span>, по созданию сериалов и фильмов! Хороших и интересных!</div>
+        <div class="copyright">© KRIAP <span id="currentYear"></span></div>
+    </footer>
+
+    <!-- ПОЛНОЭКРАННЫЙ ВИДЕОПЛЕЕР -->
     <div class="video-overlay" id="videoOverlay">
-        <!-- Инфо в углу (появляется при движении) -->
         <div class="video-top-info" id="videoTopInfo">
             <img src="" alt="Обложка" class="video-mini-logo" id="miniLogo">
             <div class="video-mini-title" id="miniTitle"></div>
@@ -615,7 +898,6 @@
         
         <video id="mainVideo" playsinline></video>
 
-        <!-- Кастомные контролы -->
         <div class="custom-controls" id="customControls">
             <div class="controls-row">
                 <button class="play-pause-btn" id="playPauseBtn" onclick="togglePlay()">
@@ -638,12 +920,62 @@
 
     <!-- Скрипты -->
     <script>
-        // --- ЛОГИКА ПОИСКА ---
+        // --- 1. ДИНАМИЧЕСКИЙ ГОД ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentYear = new Date().getFullYear();
+            const displayYear = currentYear < 2026 ? 2026 : currentYear;
+            document.getElementById('currentYear').textContent = displayYear;
+        });
+
+        // --- 2. СКРОЛЛ ШАПКИ ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- 3. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            const hero = document.getElementById('heroSection');
+            if (pageId === 'home') {
+                hero.style.display = 'flex';
+            } else {
+                hero.style.display = 'none';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('searchInput').value = '';
+            resetSearch();
+        }
+
+        // --- 4. ПОИСК ---
         const searchInput = document.getElementById('searchInput');
         
+        function resetSearch() {
+            document.querySelectorAll('.movie-item').forEach(movie => {
+                movie.style.display = 'flex';
+            });
+        }
+
         searchInput.addEventListener('input', function(e) {
             const searchText = e.target.value.toLowerCase().trim();
-            const movies = document.querySelectorAll('.movie-item');
+            const activePage = document.querySelector('.page-section.active');
+            if(!activePage) return;
+
+            const movies = activePage.querySelectorAll('.movie-item');
 
             movies.forEach(movie => {
                 const title = movie.querySelector('.movie-title').textContent.toLowerCase();
@@ -655,15 +987,13 @@
             });
         });
 
-        // --- ЛОГИКА ИНФО ---
+        // --- 5. ИНФО (i) ---
         function toggleInfo(event, popupId) {
             event.stopPropagation();
             const popup = document.getElementById(popupId);
-            
             document.querySelectorAll('.info-popup').forEach(p => {
                 if (p.id !== popupId) p.classList.remove('active');
             });
-
             popup.classList.toggle('active');
         }
 
@@ -678,7 +1008,7 @@
             });
         });
 
-        // --- ЛОГИКА ВИДЕО (PIXEL STYLE) ---
+        // --- 6. ВИДЕО ---
         const overlay = document.getElementById('videoOverlay');
         const video = document.getElementById('mainVideo');
         const playPauseBtn = document.getElementById('playPauseBtn');
@@ -688,40 +1018,30 @@
         const timeDisplay = document.getElementById('timeDisplay');
         const customControls = document.getElementById('customControls');
         const videoTopInfo = document.getElementById('videoTopInfo');
-        const closeBtn = document.getElementById('closeBtn'); // Наш крестик
+        const closeBtn = document.getElementById('closeBtn');
         const miniLogo = document.getElementById('miniLogo');
         const miniTitle = document.getElementById('miniTitle');
 
         let hideControlsTimeout;
 
-        // Открытие видео
         function openVideo(url, posterUrl, title) {
             video.src = url;
             miniLogo.src = posterUrl;
             miniTitle.textContent = title;
-            
             overlay.classList.add('active');
-            
-            // Сброс времени и старт
             video.currentTime = 0;
             video.play();
             updatePlayIcon();
-            
-            // Показываем контролы при старте
             showControls();
-            
-            // Запускаем таймер скрытия
             resetHideTimer();
         }
 
-        // Закрытие видео
         function closeVideo() {
             overlay.classList.remove('active');
             video.pause();
             video.src = "";
         }
 
-        // Плей/Пауза
         function togglePlay() {
             if (video.paused) {
                 video.play();
@@ -742,28 +1062,23 @@
             }
         }
 
-        // Обновление полосы и времени
+        // Обновляем фон полосы принудительно
         video.addEventListener('timeupdate', () => {
             if (!isNaN(video.duration)) {
                 const percent = (video.currentTime / video.duration) * 100;
                 seekBar.value = percent;
-                
-                // Красим ползунок
-                seekBar.style.background = `linear-gradient(to right, #fff ${percent}%, rgba(255,255,255,0.2) ${percent}%)`;
-                
-                // Обновление текста времени
+                // Оставляем синюю заливку, чтобы перебить стандартный стиль
+                seekBar.style.background = `linear-gradient(to right, #0066ff ${percent}%, rgba(255,255,255,0.1) ${percent}%)`;
                 timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
             }
         });
 
-        // Перемотка
         seekBar.addEventListener('input', () => {
             const seekTime = (seekBar.value / 100) * video.duration;
             video.currentTime = seekTime;
             resetHideTimer();
         });
 
-        // Форматирование времени (0:00)
         function formatTime(seconds) {
             if (isNaN(seconds)) return "0:00";
             const m = Math.floor(seconds / 60);
@@ -771,38 +1086,34 @@
             return `${m}:${s < 10 ? '0' : ''}${s}`;
         }
 
-        // Показ/Скрытие элементов управления
         function showControls() {
             customControls.classList.remove('hidden');
             videoTopInfo.classList.remove('hidden');
-            closeBtn.classList.remove('hidden'); // Показываем крестик
+            closeBtn.classList.remove('hidden');
         }
 
         function hideControls() {
-            if (!video.paused) { // Скрываем только если видео играет
+            if (!video.paused) {
                 customControls.classList.add('hidden');
                 videoTopInfo.classList.add('hidden');
-                closeBtn.classList.add('hidden'); // Скрываем крестик
+                closeBtn.classList.add('hidden');
             }
         }
 
         function resetHideTimer() {
             showControls();
             clearTimeout(hideControlsTimeout);
-            hideControlsTimeout = setTimeout(hideControls, 3000); // Скрыть через 3 сек
+            hideControlsTimeout = setTimeout(hideControls, 3000);
         }
 
-        // Отслеживание движения мыши / касаний для показа контролов
         overlay.addEventListener('mousemove', resetHideTimer);
         overlay.addEventListener('touchstart', resetHideTimer);
         overlay.addEventListener('click', (e) => {
-            // Если кликнули не по кнопкам, ставим на паузу или плей
             if (e.target === video || e.target === overlay) {
                 togglePlay();
             }
         });
 
-        // Обработка окончания видео
         video.addEventListener('ended', () => {
             updatePlayIcon();
             showControls();
